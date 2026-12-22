@@ -46,3 +46,9 @@ The file `docs/.nojekyll` tells GitHub Pages to serve the files as they are.
 ## Keeping it current
 
 Update the model when you add or rename a module in `include/kernel_launcher/`. Also update the commit hash in the Scope section and in `workspace.dsl`.
+
+## License
+
+Copyright 2026 Netherlands eScience Center. The model and the documents in this repository use the [Apache License 2.0](LICENSE).
+
+The folder `docs/` also holds files from Structurizr and from other libraries. These files keep their own licenses.
