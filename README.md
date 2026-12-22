@@ -1,5 +1,7 @@
 # Kernel Launcher architecture model
 
+**Live site, hosted on GitHub Pages:** <https://kjwierenga.github.io/kernel_launcher_architecture/>
+
 `workspace.dsl` is a [C4 model](https://c4model.com) of [Kernel Launcher](https://github.com/KernelTuner/kernel_launcher) in [Structurizr DSL](https://docs.structurizr.com/dsl).
 
 The model has these views:
@@ -44,7 +46,7 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/work -w /work structurizr/stru
 touch docs/.nojekyll
 ```
 
-The static export is a site that needs no server. The folder `docs/` is generated from `workspace.dsl`. Do not edit it by hand. Commit `workspace.dsl` and `docs/` together.
+The static export is a site that needs no server. GitHub Pages serves the folder `docs/` on the `main` branch. The folder `docs/` is generated from `workspace.dsl`. Do not edit it by hand. Commit `workspace.dsl` and `docs/` together.
 
 The file `docs/.nojekyll` tells GitHub Pages to serve the files as they are.
 
