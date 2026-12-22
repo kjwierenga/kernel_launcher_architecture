@@ -23,26 +23,19 @@ The model shows components, not single classes. Small helper classes are grouped
 
 ## Viewing
 
-Use Structurizr Lite:
+Start the viewer with Structurizr:
 
 ```sh
-docker run -it --rm -p 8080:8080 -v "$PWD":/usr/local/structurizr structurizr/lite
+docker run -it --rm -u "$(id -u):$(id -g)" -e PORT=8080 -p 8080:8080 -v "$PWD":/usr/local/structurizr structurizr/structurizr:2026.05.22 local
 ```
 
 Then open <http://localhost:8080>.
 
-The Structurizr container runs as user 65532. Give this user write access to the folder, or the container stops with the error `Data directory is not writable`:
-
-```sh
-setfacl -m u:65532:rwx .
-setfacl -d -m u:65532:rwx .
-```
-
 ## Validating and exporting
 
 ```sh
-docker run --rm -v "$PWD":/work -w /work structurizr/structurizr validate -workspace workspace.dsl
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/work -w /work structurizr/structurizr export -workspace workspace.dsl -format static -output docs
+docker run --rm -v "$PWD":/work -w /work structurizr/structurizr:2026.05.22 validate -workspace workspace.dsl
+docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/work -w /work structurizr/structurizr:2026.05.22 export -workspace workspace.dsl -format static -output docs
 touch docs/.nojekyll
 ```
 
